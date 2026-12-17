@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+scan_data.json
+report_data.json
+pc_health_report.md
+pc_health_report.html
+.DS_Store
+Thumbs.db
