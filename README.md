@@ -110,7 +110,7 @@ pc-health-optimizer/
 ```
 
 - **3x+ Faster Windows Scans**: Consolidates 3 separate PowerShell/CIM processes into **1 single invocation**, runs `powercfg /batteryreport` concurrently, and replaces `os.walk` + `os.path.getsize` with parallel, time-bounded `os.scandir()` (cutting full scans from `>45s` down to `~12–15s`).
-- **Cross-Platform CI**: Verified via GitHub Actions on `ubuntu-latest`, `macos-latest`, and `windows-latest` with `ruff` lint/format checks and 27 automated `pytest` tests.
+- **Cross-Platform CI**: Verified via GitHub Actions on `ubuntu-latest` and `windows-latest` (Python 3.11 & 3.12, plus mocked macOS `vm_stat` unit tests) with `ruff` lint/format checks and 27 automated `pytest` tests.
 
 ---
 
