@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThinkBook 14+ Gen 6 (Ryzen 7) — PC Health &amp; Optimization Report</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --card-alt: #f8fafc;
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --green-bd: #a7f3d0;
+    --yellow: #d97706;
+    --yellow-bg: #fffbeb;
+    --yellow-bd: #fde68a;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --red-bd: #fecaca;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --card: #111827;
+    --card-alt: #1e293b;
+    --ink: #f1f5f9;
+    --ink-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --line: #1f2937;
+    --green: #34d399;
+    --green-bg: rgba(16, 185, 129, 0.12);
+    --green-bd: rgba(16, 185, 129, 0.3);
+    --yellow: #fbbf24;
+    --yellow-bg: rgba(245, 158, 11, 0.12);
+    --yellow-bd: rgba(245, 158, 11, 0.3);
+    --red: #f87171;
+    --red-bg: rgba(239, 68, 68, 0.12);
+    --red-bd: rgba(239, 68, 68, 0.3);
+    --accent: #60a5fa;
+    --accent-bg: rgba(59, 130, 246, 0.15);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.2s, color 0.2s;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+  .hero {
+    position: relative;
+    background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #090d16 100%);
+    color: #f8fafc;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.025em; }
+  .hero .sub { color: #94a3b8; font-size: 13px; margin-top: 6px; }
+  .theme-btn {
+    background: rgba(255,255,255,0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .theme-btn:hover { background: rgba(255,255,255,0.2); }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+  .gauge-box {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 20px;
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+  }
+  .gauge-meta { font-size: 12px; color: #94a3b8; }
+  .gauge-meta strong { color: #fff; font-size: 17px; display: block; margin: 2px 0 4px; }
+  .delta-chip {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .sub-pill { background: rgba(255,255,255,0.05); padding: 10px 12px; border-radius: 10px; }
+  .sub-pill-top { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
+  .sub-pill-top strong { color: #fff; }
+  .sub-pill-track { height: 5px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .sub-pill-fill { height: 100%; border-radius: 999px; }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .hw-head { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .hw-val { font-size: 15px; font-weight: 700; margin-top: 6px; word-break: break-word; color: var(--ink); }
+  .hw-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .pro-list, .con-list { margin: 10px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+  .pro-list li, .con-list li { margin-bottom: 6px; }
+
+  .bar-row { margin-bottom: 14px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; gap: 8px; }
+  .bar-track { position: relative; height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .danger-mark {
+    position: absolute;
+    left: 85%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(220, 38, 38, 0.7);
+  }
+
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--card-alt);
+    color: var(--ink-soft);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab:hover { border-color: var(--muted); }
+  .tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    max-width: 340px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card-alt);
+    color: var(--ink);
+    font-size: 12.5px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .sim-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .sim-metrics {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .sim-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--card-alt);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.92; }
+
+  .opt-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .opt-card.yellow { border-left-color: var(--yellow); }
+  .opt-card.red { border-left-color: var(--red); background: var(--red-bg); border-color: var(--red-bd); }
+  .opt-top { display: flex; align-items: flex-start; gap: 12px; }
+  .opt-body { flex: 1; min-width: 0; }
+  .opt-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; letter-spacing: 0.01em; }
+  .b-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+  .b-yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-bd); }
+  .b-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); }
+  .b-cat { background: var(--card-alt); color: var(--muted); border: 1px solid var(--line); }
+  .opt-path { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 4px; word-break: break-all; }
+  .opt-summary { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+  .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .pc-box { padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; }
+  .pc-box strong { display: block; margin-bottom: 3px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pc-pro { background: var(--green-bg); border: 1px solid var(--green-bd); }
+  .pc-con { background: var(--yellow-bg); border: 1px solid var(--yellow-bd); }
+  .pc-rb { background: var(--card-alt); border: 1px solid var(--line); }
+  .cmd-box {
+    margin-top: 12px;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+  }
+  .cmd-box code { white-space: pre-wrap; word-break: break-all; }
+  .copy-btn {
+    background: #334155;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: #475569; }
+  .chk { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; margin-top: 3px; flex-shrink: 0; }
+  .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 36px; }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: #0f172a; color: #fff; padding: 10px 16px;
+    border-radius: 10px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .sub-grid { grid-template-columns: repeat(3, 1fr); }
+    .pc-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid-3, .grid-2, .sub-grid { grid-template-columns: 1fr; }
+    .hero { padding: 20px; }
+    .hero h1 { font-size: 21px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar, .theme-btn, .copy-btn, .toast { display: none !important; }
+    .card, .opt-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title-row">
+          <h1>ThinkBook 14+ Gen 6 (Ryzen 7) — PC Health &amp; Optimization Report</h1>
+          <button class="theme-btn" id="themeToggle" type="button">◐ Theme</button>
+        </div>
+        <div class="sub">Microsoft Windows 11 Pro (Build 26100) · WORKSTATION-01 · 2026-12-27 10:15:00</div>
+        <div class="pill-row">
+          <span class="pill">🔒 100% Read-Only Scan</span>
+          <span class="pill">🛡️ 3-Tier Safety Guardrails</span>
+          <span class="pill">⚡ Zero-Dependency Python</span>
+        </div>
+      </div>
+      <div class="gauge-box">
+        <svg width="118" height="118" viewBox="0 0 128 128" aria-label="Health Score">
+          <circle cx="64" cy="64" r="54" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11"/>
+          <circle id="gaugeRing" cx="64" cy="64" r="54" fill="none" stroke="#ef4444" stroke-width="11"
+            stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="179.8" transform="rotate(-90 64 64)"/>
+          <text id="gaugeVal" x="64" y="69" text-anchor="middle" fill="#fff" font-size="31" font-weight="800">47</text>
+          <text x="64" y="88" text-anchor="middle" fill="#94a3b8" font-size="11">/ 100</text>
+        </svg>
+        <div class="gauge-meta">
+          <span>Health Assessment</span>
+          <strong id="scoreLabel">Action Recommended</strong>
+          <span class="delta-chip" id="deltaChip">+0 pts projected</span>
+        </div>
+      </div>
+    </div>
+    <div class="sub-grid"><div class="sub-pill">
+          <div class="sub-pill-top"><span>Storage</span><strong>10/25</strong></div>
+          <div class="sub-pill-track"><div class="sub-pill-fill" style="width:40%;background:#ef4444;"></div></div>
+        </div><div class="sub-pill">
+          <div class="sub-pill-top"><span>Memory</span><strong>10/25</strong></div>
+          <div class="sub-pill-track"><div class="sub-pill-fill" style="width:40%;background:#ef4444;"></div></div>
+        </div><div class="sub-pill">
+          <div class="sub-pill-top"><span>GPU/Display</span><strong>6/20</strong></div>
+          <div class="sub-pill-track"><div class="sub-pill-fill" style="width:30%;background:#ef4444;"></div></div>
+        </div><div class="sub-pill">
+          <div class="sub-pill-top"><span>Battery</span><strong>11/15</strong></div>
+          <div class="sub-pill-track"><div class="sub-pill-fill" style="width:73%;background:#f59e0b;"></div></div>
+        </div><div class="sub-pill">
+          <div class="sub-pill-top"><span>System</span><strong>10/15</strong></div>
+          <div class="sub-pill-track"><div class="sub-pill-fill" style="width:67%;background:#f59e0b;"></div></div>
+        </div></div>
+  </header>
+
+  <h2>1. Hardware Portrait &amp; Physical Ceilings</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="hw-head">CPU · Processor (CPU)</div>
+      <div class="hw-val">AMD Ryzen 7 8845HS w/ Radeon 780M Graphics</div>
+      <div class="hw-sub">8C / 16T · Virt Enabled</div>
+    </div>
+    <div class="card">
+      <div class="hw-head">GPU · Graphics (GPU)</div>
+      <div class="hw-val">AMD Radeon 780M Graphics</div>
+      <div class="hw-sub">Driver 31.0.21912.14 (2024-02-18)</div>
+    </div>
+    <div class="card">
+      <div class="hw-head">RAM · Memory (RAM)</div>
+      <div class="hw-val">16GB LPDDR5X-7500 (4ch, Soldered)</div>
+      <div class="hw-sub">Used 78.8% · Free 3.4 GB</div>
+    </div>
+    <div class="card">
+      <div class="hw-head">SSD · Storage (SSD)</div>
+      <div class="hw-val">Samsung PM9A1 NVMe SSD (1000GB NVMe)</div>
+      <div class="hw-sub">Status: Healthy</div>
+    </div>
+    <div class="card">
+      <div class="hw-head">BAT · Battery Health</div>
+      <div class="hw-val">92.5%</div>
+      <div class="hw-sub">78625 / 85000 mWh · 96% (Plugged In)</div>
+    </div>
+    <div class="card">
+      <div class="hw-head">DSP · Display Panel</div>
+      <div class="hw-val">CSOT 3.0K 120Hz</div>
+      <div class="hw-sub">3072x1920 @ 120Hz · 200% · ACM Off</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:14px;">
+    <div class="card" style="border-top:3px solid var(--green);">
+      <strong>✅ Core Strengths</strong>
+      <ul class="pro-list"><li>Strong multi-core CPU: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics (8C/16T) — ample headroom for parallel AI agents and builds.</li><li>Efficient integrated GPU: AMD Radeon 780M Graphics handles browser hardware acceleration and video decode smoothly.</li><li>Healthy battery cells: 78625 / 85000 mWh (92.5% health).</li></ul>
+    </div>
+    <div class="card" style="border-top:3px solid var(--yellow);">
+      <strong>⚠️ Physical Ceilings &amp; Bottlenecks</strong>
+      <ul class="con-list"><li>Physical RAM ceiling: 16GB LPDDR5X-7500 (4ch, Soldered) cannot be upgraded; pair cloud LLM APIs with lightweight local execution instead of 7B+ local models.</li><li>No discrete GPU: shared system memory limits local deep-learning training or heavy local LLMs.</li><li>System drive in SSD drop-off zone: C: has only 31.0 GB (12.4%) free (&lt;15% degrades NVMe SLC cache).</li></ul>
+    </div>
+  </div>
+
+  <h2>2. Storage Health &amp; Memory Telemetry</h2>
+  <div class="grid-2">
+    <div class="card">
+      <strong>💾 Storage Partitions (Warning Zone: &lt;15% Free)</strong>
+      <div id="driveBars" style="margin-top:14px;"></div>
+    </div>
+    <div class="card">
+      <strong>🧠 Top Memory Consumers (78.8%)</strong>
+      <div id="procBars" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <h2>3. Three-Tier Optimization Center</h2>
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="tabs" id="tierTabs">
+        <button class="tab active" data-tier="all" type="button">All</button>
+        <button class="tab" data-tier="green" type="button">🟢 Safe (5)</button>
+        <button class="tab" data-tier="yellow" type="button">🟡 Approval (6)</button>
+        <button class="tab" data-tier="red" type="button">🔴 Protected (4)</button>
+      </div>
+      <input id="searchInput" class="search-input" type="search" placeholder="Filter findings by keyword, path, or category...">
+    </div>
+    <div class="sim-row">
+      <div class="sim-metrics" id="simBar">Selected: 0 · Reclaim: 0.0 GB · Projected: 47/100</div>
+      <div class="sim-actions">
+        <button class="btn" id="btnSelectSafe" type="button">Select All Safe</button>
+        <button class="btn" id="btnClear" type="button">Reset</button>
+        <button class="btn btn-primary" id="btnCopySelected" type="button">Copy Selected Commands</button>
+      </div>
+    </div>
+  </div>
+  <div id="optList"></div>
+
+  <footer class="footer">Generated by pc-health-optimizer · 100% read-only scan. All modifications require explicit user approval.</footer>
+</div>
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+const DATA = {"meta": {"os_family": "Windows", "scanned_at": "2026-12-27 10:15:00", "hostname": "WORKSTATION-01"}, "hardware": {"manufacturer": "LENOVO", "model": "ThinkBook 14+ Gen 6 (Ryzen 7)", "bios": "N42ET68W (1.42)", "os": "Microsoft Windows 11 Pro (Build 26100)", "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics", "cpu_cores": 8, "cpu_threads": 16, "virtualization": true, "ram_total_gb": 16.0, "ram_spec": "16GB LPDDR5X-7500 (4ch, Soldered)", "ram_soldered": true, "gpu_name": "AMD Radeon 780M Graphics", "gpu_driver_version": "31.0.21912.14", "gpu_driver_date": "2024-02-18", "gpu_all": ["AMD Radeon 780M Graphics"], "disk_model": "Samsung PM9A1 NVMe SSD (1000GB NVMe)", "disk_health": "Healthy"}, "memory": {"total_gb": 16.0, "free_gb": 3.4, "used_gb": 12.6, "used_pct": 78.8, "top_processes": [{"Name": "chrome", "RAM_MB": 2840.5}, {"Name": "Code", "RAM_MB": 1920.2}, {"Name": "node", "RAM_MB": 1140.8}, {"Name": "python", "RAM_MB": 680.4}, {"Name": "explorer", "RAM_MB": 312.0}, {"Name": "MsMpEng", "RAM_MB": 248.6}]}, "drives": [{"letter": "C:", "label": "Windows-SSD", "total_gb": 250.0, "free_gb": 31.0, "used_gb": 219.0, "free_pct": 12.4, "health": "Healthy"}, {"letter": "D:", "label": "Data-Dev", "total_gb": 703.0, "free_gb": 408.2, "used_gb": 294.8, "free_pct": 58.1, "health": "Healthy"}], "battery": {"present": true, "name": "L23M4P71", "design_mwh": 85000, "full_charge_mwh": 78625, "health_pct": 92.5, "charge_pct": 96, "plugged_in": true}, "display": {"panel": "CSOT 3.0K 120Hz", "resolution": "3072x1920", "refresh_hz": 120, "scale_pct": 200, "icc_profile": "Factory_sRGB.icm", "acm_supported": true, "acm_enabled": false}, "security": {"hvci_enabled": true, "defender_mode": "Normal", "defender_realtime": true}, "startup_enabled": ["f.lux", "OneDrive", "Spotify"], "caches": {"PIP_CACHE_DIR": "", "UV_CACHE_DIR": "", "npm_config_cache": "", "HF_HOME": "", "OLLAMA_MODELS": ""}, "top_storage_hogs": [{"name": "Windows Temp Directory", "path": "<USER_HOME>\\AppData\\Local\\Temp", "size_gb": 4.8, "tier": "green"}, {"name": "AMD Driver Extraction (C:\\AMD)", "path": "C:\\AMD", "size_gb": 2.4, "tier": "green"}, {"name": "pip / uv Local Cache", "path": "<USER_HOME>\\AppData\\Local\\pip", "size_gb": 3.1, "tier": "green"}, {"name": "Chrome User Data", "path": "<USER_HOME>\\AppData\\Local\\Google\\Chrome", "size_gb": 6.4, "tier": "yellow"}, {"name": "Spotify Offline Cache", "path": "<USER_HOME>\\AppData\\Local\\Spotify", "size_gb": 3.8, "tier": "yellow"}], "diagnosis": {"health_score": 47, "subscores": {"storage": {"score": 10, "max": 25}, "memory": {"score": 10, "max": 25}, "gpu_display": {"score": 6, "max": 20}, "battery": {"score": 11, "max": 15}, "system": {"score": 10, "max": 15}}, "hardware_pros": ["Strong multi-core CPU: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics (8C/16T) — ample headroom for parallel AI agents and builds.", "Efficient integrated GPU: AMD Radeon 780M Graphics handles browser hardware acceleration and video decode smoothly.", "Healthy battery cells: 78625 / 85000 mWh (92.5% health)."], "hardware_cons": ["Physical RAM ceiling: 16GB LPDDR5X-7500 (4ch, Soldered) cannot be upgraded; pair cloud LLM APIs with lightweight local execution instead of 7B+ local models.", "No discrete GPU: shared system memory limits local deep-learning training or heavy local LLMs.", "System drive in SSD drop-off zone: C: has only 31.0 GB (12.4%) free (<15% degrades NVMe SLC cache)."], "green": [{"id": "green-1", "title": "Clean Windows Temp Directory", "category": "Storage Cleanup", "size_gb": 4.8, "score_gain": 2, "path": "<USER_HOME>\\AppData\\Local\\Temp", "summary": "Pure temporary/cache directory regenerated automatically with zero functional impact.", "command": "Remove-Item \"<USER_HOME>\\AppData\\Local\\Temp\" -Recurse -Force"}, {"id": "green-2", "title": "Clean AMD Driver Extraction (C:\\AMD)", "category": "Storage Cleanup", "size_gb": 2.4, "score_gain": 2, "path": "C:\\AMD", "summary": "Pure temporary/cache directory regenerated automatically with zero functional impact.", "command": "Remove-Item \"C:\\AMD\" -Recurse -Force"}, {"id": "green-3", "title": "Clean pip / uv Local Cache", "category": "Storage Cleanup", "size_gb": 3.1, "score_gain": 2, "path": "<USER_HOME>\\AppData\\Local\\pip", "summary": "Pure temporary/cache directory regenerated automatically with zero functional impact.", "command": "Remove-Item \"<USER_HOME>\\AppData\\Local\\pip\" -Recurse -Force"}, {"id": "green-4", "title": "Route PIP_CACHE_DIR, UV_CACHE_DIR, npm_config_cache, HF_HOME, OLLAMA_MODELS caches to D:", "category": "Long-Term Automation", "size_gb": 0, "score_gain": 2, "path": "D:\\cache\\", "summary": "Prevents Python/Node/HuggingFace/Ollama caches from silently filling the system drive.", "command": "[Environment]::SetEnvironmentVariable(\"PIP_CACHE_DIR\", \"D:\\cache\\pip_cache_dir\", \"User\"); [Environment]::SetEnvironmentVariable(\"UV_CACHE_DIR\", \"D:\\cache\\uv_cache_dir\", \"User\"); [Environment]::SetEnvironmentVariable(\"npm_config_cache\", \"D:\\cache\\npm_config_cache\", \"User\"); [Environment]::SetEnvironmentVariable(\"HF_HOME\", \"D:\\cache\\hf_home\", \"User\"); [Environment]::SetEnvironmentVariable(\"OLLAMA_MODELS\", \"D:\\cache\\ollama_models\", \"User\")"}, {"id": "green-5", "title": "Enable Windows 11 Auto Color Management (ACM)", "category": "GPU & Display", "size_gb": 0, "score_gain": 3, "path": "Settings → System → Display → Color profile", "summary": "Your panel supports system-wide 10-bit color management for accurate gradients and color fidelity.", "command": "Start-Process ms-settings:display"}], "yellow": [{"id": "yellow-gpu-driver", "title": "Update aged GPU driver (31.0.21912.14 / 2024-02-18)", "category": "GPU & Display", "size_gb": 0, "score_gain": 8, "path": "Device Manager → Display Adapters → AMD Radeon 780M Graphics", "summary": "Current driver dates from 2024-02-18 (>18 months old), risking Chromium/Electron acceleration leaks.", "pros": "Fixes hardware-acceleration memory leaks, improves AV1/Vulkan decode, and unlocks modern ACM/Vari-Bright controls.", "cons": "Full driver suite adds 150–250 MB background telemetry (mitigate via Minimal Install); rare OEM sleep quirks.", "rollback": "Device Manager → Display Adapters → Properties → Driver → Roll Back Driver.", "command": "devmgmt.msc"}, {"id": "yellow-hvci", "title": "Disable Core Isolation Memory Integrity (HVCI)", "category": "System & Performance", "size_gb": 0, "score_gain": 5, "path": "Windows Security → Device Security → Core Isolation", "summary": "HVCI virtualizes kernel code checks, adding 5%–10% CPU/memory overhead under heavy concurrency.", "pros": "Reclaims ~5%–10% CPU responsiveness and memory bandwidth on 16GB/high-concurrency developer machines.", "cons": "Lowers kernel-level isolation against unsigned/malicious drivers; Windows Security shows a dismissible warning.", "rollback": "Re-enable Memory Integrity in Windows Security → Core Isolation and reboot.", "command": "Start-Process windowsdefender://coreisolation"}, {"id": "yellow-flux", "title": "Disable f.lux startup (resolves ICC LUT conflict)", "category": "GPU & Display", "size_gb": 0, "score_gain": 3, "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\f.lux", "summary": "f.lux overwrites the GPU Gamma LUT, conflicting with factory ICC profiles and Win11 ACM.", "pros": "Restores factory color accuracy while avoiding double color-temperature transforms.", "cons": "Disables automatic extreme warm tint at night (use built-in OS Night Light schedule if needed).", "rollback": "Re-open f.lux and re-enable launch at login.", "command": "Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"f.lux\""}, {"id": "yellow-battery-cap", "title": "Enable 80% Battery Charge Limit", "category": "Battery & Thermal", "size_gb": 0, "score_gain": 4, "path": "OEM Power Manager / macOS AlDente", "summary": "Battery is at 96% while plugged in; sustained 100% + heat accelerates lithium wear.", "pros": "Significantly slows chemical cell degradation and battery swelling for desk-bound laptops.", "cons": "Unplugged sessions start at 80% unless you switch back to 100% before travel.", "rollback": "Toggle back to Full Charge mode anytime in OEM power settings.", "command": "# Open OEM Power Manager (Lenovo Vantage / MyASUS / Mi PC Manager / AlDente) → Set 80% cap"}, {"id": "yellow-hog-5", "title": "Audit & trim Chrome User Data (6.4 GB)", "category": "Storage Cleanup", "size_gb": 6.4, "score_gain": 2, "path": "<USER_HOME>\\AppData\\Local\\Google\\Chrome", "summary": "Large application profile/cache directory; inspect before removing offline data.", "pros": "Reclaims up to 6.4 GB on your system volume.", "cons": "Deleting the root profile clears local logins/offline media; clear only Cache subfolders or use in-app settings.", "rollback": "Move to Recycle Bin / Trash instead of permanent delete.", "command": "explorer \"<USER_HOME>\\AppData\\Local\\Google\\Chrome\""}, {"id": "yellow-hog-6", "title": "Audit & trim Spotify Offline Cache (3.8 GB)", "category": "Storage Cleanup", "size_gb": 3.8, "score_gain": 2, "path": "<USER_HOME>\\AppData\\Local\\Spotify", "summary": "Large application profile/cache directory; inspect before removing offline data.", "pros": "Reclaims up to 3.8 GB on your system volume.", "cons": "Deleting the root profile clears local logins/offline media; clear only Cache subfolders or use in-app settings.", "rollback": "Move to Recycle Bin / Trash instead of permanent delete.", "command": "explorer \"<USER_HOME>\\AppData\\Local\\Spotify\""}], "red": [{"title": "OS & Security Core (Windows / Program Files / /System / pagefile.sys)", "reason": "Critical operating system binaries and virtual memory structures; never auto-modify."}, {"title": "Chat & Mail Databases (WeChat Files / xwechat_files / Group Containers)", "reason": "Encrypted local messaging databases; clear caches only via each app's built-in storage manager."}, {"title": "Knowledge Vaults, Repos & Keys (Obsidian / .git / .ssh / Keychains)", "reason": "Irreplaceable user assets and cryptographic credentials; moving paths breaks IDE/Git/SSH links."}, {"title": "AI Agent & CLI Tooling (.claude / .gemini / .codex / .lark-cli / global PATH)", "reason": "Active CLI binaries and auth tokens; never delete when uninstalling unrelated desktop apps."}]}};
+const T = {"title_suffix": "PC Health & Optimization Report", "pill_readonly": "100% Read-Only Scan", "pill_guardrail": "3-Tier Safety Guardrails", "pill_zerodep": "Zero-Dependency Python", "health_eval": "Health Assessment", "score_excellent": "Optimal Health", "score_moderate": "Tunable · High ROI Available", "score_critical": "Action Recommended", "sec_hw": "1. Hardware Portrait & Physical Ceilings", "sec_viz": "2. Storage Health & Memory Telemetry", "sec_opt": "3. Three-Tier Optimization Center", "lbl_cpu": "Processor (CPU)", "lbl_gpu": "Graphics (GPU)", "lbl_ram": "Memory (RAM)", "lbl_ssd": "Storage (SSD)", "lbl_bat": "Battery Health", "lbl_disp": "Display Panel", "strengths": "Core Strengths", "ceilings": "Physical Ceilings & Bottlenecks", "drives_title": "Storage Partitions (Warning Zone: <15% Free)", "procs_title": "Top Memory Consumers", "tab_all": "All", "tab_green": "Safe", "tab_yellow": "Approval", "tab_red": "Protected", "btn_select_safe": "Select All Safe", "btn_clear": "Reset", "btn_copy_selected": "Copy Selected Commands", "search_placeholder": "Filter findings by keyword, path, or category...", "copy_cmd": "Copy", "copied": "Copied to clipboard", "no_items": "No items match the current filter.", "pro_lbl": "Pros", "con_lbl": "Risks / Trade-offs", "rb_lbl": "Rollback", "footer": "Generated by pc-health-optimizer · 100% read-only scan. All modifications require explicit user approval.", "sub_storage": "Storage", "sub_memory": "Memory", "sub_gpu": "GPU/Display", "sub_battery": "Battery", "sub_system": "System", "virt_on": "Virt Enabled", "virt_off": "Virt Off", "acm_on": "ACM On", "acm_off": "ACM Off", "no_battery": "Desktop / AC Only", "plugged_in": "Plugged In", "on_battery": "On Battery", "theme_toggle": "Theme"};
+const BASE_SCORE = Number(DATA.diagnosis?.health_score || 0);
+const CIRC = 339.29;
+const selectedIds = new Set();
+let currentTier = 'all';
+let searchQuery = '';
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg || T.copied;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(T.copied));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(T.copied);
+  }
+}
+
+function renderBars() {
+  const dBox = document.getElementById('driveBars');
+  dBox.innerHTML = (DATA.drives || []).map(d => {
+    const usedPct = Math.max(0, Math.min(100, 100 - Number(d.free_pct || 0))).toFixed(1);
+    const col = d.free_pct < 15 ? '#ef4444' : (d.free_pct < 20 ? '#f59e0b' : '#10b981');
+    return `<div class="bar-row">
+      <div class="bar-head">
+        <span><strong>${escapeHtml(d.letter)}</strong> ${escapeHtml(d.label)}</span>
+        <span><strong>${escapeHtml(d.free_gb)} GB</strong> free (${escapeHtml(d.free_pct)}%) / ${escapeHtml(d.total_gb)} GB</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${usedPct}%;background:${col};"></div>
+        <div class="danger-mark" title="15% SSD Warning Threshold"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const pBox = document.getElementById('procBars');
+  const procs = (DATA.memory?.top_processes || []).slice(0, 6);
+  if (!procs.length) {
+    pBox.innerHTML = '<div style="font-size:13px;color:var(--muted);">Process breakdown unavailable on this platform.</div>';
+    return;
+  }
+  const maxMb = Math.max(...procs.map(p => Number(p.RAM_MB || 1)), 500);
+  pBox.innerHTML = procs.map(p => {
+    const w = Math.min(100, (Number(p.RAM_MB || 0) / maxMb) * 100).toFixed(1);
+    return `<div class="bar-row">
+      <div class="bar-head"><span>${escapeHtml(p.Name)}</span><span><strong>${escapeHtml(p.RAM_MB)} MB</strong></span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#3b82f6;"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function allActionableItems() {
+  return [...(DATA.diagnosis?.green || []), ...(DATA.diagnosis?.yellow || [])];
+}
+
+function recalc() {
+  let addScore = 0, addGb = 0;
+  allActionableItems().forEach(it => {
+    if (selectedIds.has(it.id)) {
+      addScore += Number(it.score_gain || 0);
+      addGb += Number(it.size_gb || 0);
+    }
+  });
+  const nextScore = Math.min(100, BASE_SCORE + addScore);
+  const delta = nextScore - BASE_SCORE;
+  document.getElementById('simBar').textContent =
+    `Selected: ${selectedIds.size} · Reclaim: ${addGb.toFixed(1)} GB · Projected: ${nextScore}/100 (+${delta})`;
+  document.getElementById('deltaChip').textContent = `+${delta} pts projected`;
+  document.getElementById('gaugeVal').textContent = nextScore;
+  const ring = document.getElementById('gaugeRing');
+  ring.setAttribute('stroke-dashoffset', (CIRC * (1 - nextScore / 100)).toFixed(1));
+  ring.setAttribute('stroke', nextScore >= 85 ? '#10b981' : (nextScore >= 65 ? '#f59e0b' : '#ef4444'));
+}
+
+function matchesSearch(obj) {
+  if (!searchQuery) return true;
+  const hay = Object.values(obj).join(' ').toLowerCase();
+  return hay.includes(searchQuery);
+}
+
+function renderOpts() {
+  const box = document.getElementById('optList');
+  const parts = [];
+
+  if (currentTier === 'all' || currentTier === 'green') {
+    (DATA.diagnosis?.green || []).filter(matchesSearch).forEach(it => {
+      const checked = selectedIds.has(it.id) ? 'checked' : '';
+      const cmdBlock = it.command
+        ? `<div class="cmd-box"><code>${escapeHtml(it.command)}</code><button class="copy-btn" type="button" data-cmd="${escapeHtml(it.command)}">${escapeHtml(T.copy_cmd)}</button></div>`
+        : '';
+      parts.push(`<div class="opt-card green">
+        <div class="opt-top">
+          <input type="checkbox" class="chk" data-id="${escapeHtml(it.id)}" ${checked}>
+          <div class="opt-body">
+            <div class="opt-title">
+              <span>${escapeHtml(it.title)}</span>
+              <span class="badge b-green">🟢 ${escapeHtml(T.tab_green)}</span>
+              <span class="badge b-cat">${escapeHtml(it.category)}</span>
+              <span class="badge b-green">+${escapeHtml(it.score_gain || 0)} pts</span>
+            </div>
+            <div class="opt-path">${escapeHtml(it.path)}</div>
+            <div class="opt-summary">${escapeHtml(it.summary)}</div>
+            ${cmdBlock}
+          </div>
+        </div>
+      </div>`);
+    });
+  }
+
+  if (currentTier === 'all' || currentTier === 'yellow') {
+    (DATA.diagnosis?.yellow || []).filter(matchesSearch).forEach(it => {
+      const checked = selectedIds.has(it.id) ? 'checked' : '';
+      const cmdBlock = it.command
+        ? `<div class="cmd-box"><code>${escapeHtml(it.command)}</code><button class="copy-btn" type="button" data-cmd="${escapeHtml(it.command)}">${escapeHtml(T.copy_cmd)}</button></div>`
+        : '';
+      parts.push(`<div class="opt-card yellow">
+        <div class="opt-top">
+          <input type="checkbox" class="chk" data-id="${escapeHtml(it.id)}" ${checked}>
+          <div class="opt-body">
+            <div class="opt-title">
+              <span>${escapeHtml(it.title)}</span>
+              <span class="badge b-yellow">🟡 ${escapeHtml(T.tab_yellow)}</span>
+              <span class="badge b-cat">${escapeHtml(it.category)}</span>
+              <span class="badge b-yellow">+${escapeHtml(it.score_gain || 0)} pts</span>
+            </div>
+            <div class="opt-path">${escapeHtml(it.path)}</div>
+            <div class="opt-summary">${escapeHtml(it.summary)}</div>
+            <div class="pc-grid">
+              <div class="pc-box pc-pro"><strong>✅ ${escapeHtml(T.pro_lbl)}</strong>${escapeHtml(it.pros)}</div>
+              <div class="pc-box pc-con"><strong>⚠️ ${escapeHtml(T.con_lbl)}</strong>${escapeHtml(it.cons)}</div>
+              <div class="pc-box pc-rb"><strong>↩️ ${escapeHtml(T.rb_lbl)}</strong>${escapeHtml(it.rollback)}</div>
+            </div>
+            ${cmdBlock}
+          </div>
+        </div>
+      </div>`);
+    });
+  }
+
+  if (currentTier === 'all' || currentTier === 'red') {
+    (DATA.diagnosis?.red || []).filter(matchesSearch).forEach(it => {
+      parts.push(`<div class="opt-card red">
+        <div class="opt-title">🔒 ${escapeHtml(it.title)} <span class="badge b-red">🔴 ${escapeHtml(T.tab_red)}</span></div>
+        <div class="opt-summary" style="margin-top:6px;">${escapeHtml(it.reason)}</div>
+      </div>`);
+    });
+  }
+
+  box.innerHTML = parts.join('') || `<div class="card">${escapeHtml(T.no_items)}</div>`;
+}
+
+document.getElementById('tierTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  currentTier = btn.dataset.tier;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderOpts();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  renderOpts();
+});
+
+document.getElementById('optList').addEventListener('change', e => {
+  if (e.target.classList.contains('chk')) {
+    const id = e.target.dataset.id;
+    if (e.target.checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+    recalc();
+  }
+});
+
+document.getElementById('optList').addEventListener('click', e => {
+  const btn = e.target.closest('.copy-btn');
+  if (btn && btn.dataset.cmd) copyText(btn.dataset.cmd);
+});
+
+document.getElementById('btnSelectSafe').addEventListener('click', () => {
+  (DATA.diagnosis?.green || []).forEach(it => selectedIds.add(it.id));
+  renderOpts();
+  recalc();
+});
+
+document.getElementById('btnClear').addEventListener('click', () => {
+  selectedIds.clear();
+  renderOpts();
+  recalc();
+});
+
+document.getElementById('btnCopySelected').addEventListener('click', () => {
+  const cmds = allActionableItems()
+    .filter(it => selectedIds.has(it.id) && it.command)
+    .map(it => `# ${it.title}\n${it.command}`);
+  if (!cmds.length) {
+    showToast('Select at least one item first');
+    return;
+  }
+  copyText(cmds.join('\n\n'));
+});
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+renderBars();
+renderOpts();
+recalc();
+</script>
+</body>
+</html>

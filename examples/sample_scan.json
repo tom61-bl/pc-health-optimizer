@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "os_family": "Windows",
+    "scanned_at": "2026-12-27 10:15:00",
+    "hostname": "WORKSTATION-01"
+  },
+  "hardware": {
+    "manufacturer": "LENOVO",
+    "model": "ThinkBook 14+ Gen 6 (Ryzen 7)",
+    "bios": "N42ET68W (1.42)",
+    "os": "Microsoft Windows 11 Pro (Build 26100)",
+    "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "cpu_cores": 8,
+    "cpu_threads": 16,
+    "virtualization": true,
+    "ram_total_gb": 16.0,
+    "ram_spec": "16GB LPDDR5X-7500 (4ch, Soldered)",
+    "ram_soldered": true,
+    "gpu_name": "AMD Radeon 780M Graphics",
+    "gpu_driver_version": "31.0.21912.14",
+    "gpu_driver_date": "2024-02-18",
+    "gpu_all": [
+      "AMD Radeon 780M Graphics"
+    ],
+    "disk_model": "Samsung PM9A1 NVMe SSD (1000GB NVMe)",
+    "disk_health": "Healthy"
+  },
+  "memory": {
+    "total_gb": 16.0,
+    "free_gb": 3.4,
+    "used_gb": 12.6,
+    "used_pct": 78.8,
+    "top_processes": [
+      {
+        "Name": "chrome",
+        "RAM_MB": 2840.5
+      },
+      {
+        "Name": "Code",
+        "RAM_MB": 1920.2
+      },
+      {
+        "Name": "node",
+        "RAM_MB": 1140.8
+      },
+      {
+        "Name": "python",
+        "RAM_MB": 680.4
+      },
+      {
+        "Name": "explorer",
+        "RAM_MB": 312.0
+      },
+      {
+        "Name": "MsMpEng",
+        "RAM_MB": 248.6
+      }
+    ]
+  },
+  "drives": [
+    {
+      "letter": "C:",
+      "label": "Windows-SSD",
+      "total_gb": 250.0,
+      "free_gb": 31.0,
+      "used_gb": 219.0,
+      "free_pct": 12.4,
+      "health": "Healthy"
+    },
+    {
+      "letter": "D:",
+      "label": "Data-Dev",
+      "total_gb": 703.0,
+      "free_gb": 408.2,
+      "used_gb": 294.8,
+      "free_pct": 58.1,
+      "health": "Healthy"
+    }
+  ],
+  "battery": {
+    "present": true,
+    "name": "L23M4P71",
+    "design_mwh": 85000,
+    "full_charge_mwh": 78625,
+    "health_pct": 92.5,
+    "charge_pct": 96,
+    "plugged_in": true
+  },
+  "display": {
+    "panel": "CSOT 3.0K 120Hz",
+    "resolution": "3072x1920",
+    "refresh_hz": 120,
+    "scale_pct": 200,
+    "icc_profile": "Factory_sRGB.icm",
+    "acm_supported": true,
+    "acm_enabled": false
+  },
+  "security": {
+    "hvci_enabled": true,
+    "defender_mode": "Normal",
+    "defender_realtime": true
+  },
+  "startup_enabled": [
+    "f.lux",
+    "OneDrive",
+    "Spotify"
+  ],
+  "caches": {
+    "PIP_CACHE_DIR": "",
+    "UV_CACHE_DIR": "",
+    "npm_config_cache": "",
+    "HF_HOME": "",
+    "OLLAMA_MODELS": ""
+  },
+  "top_storage_hogs": [
+    {
+      "name": "Windows Temp Directory",
+      "path": "<USER_HOME>\\AppData\\Local\\Temp",
+      "size_gb": 4.8,
+      "tier": "green"
+    },
+    {
+      "name": "AMD Driver Extraction (C:\\AMD)",
+      "path": "C:\\AMD",
+      "size_gb": 2.4,
+      "tier": "green"
+    },
+    {
+      "name": "pip / uv Local Cache",
+      "path": "<USER_HOME>\\AppData\\Local\\pip",
+      "size_gb": 3.1,
+      "tier": "green"
+    },
+    {
+      "name": "Chrome User Data",
+      "path": "<USER_HOME>\\AppData\\Local\\Google\\Chrome",
+      "size_gb": 6.4,
+      "tier": "yellow"
+    },
+    {
+      "name": "Spotify Offline Cache",
+      "path": "<USER_HOME>\\AppData\\Local\\Spotify",
+      "size_gb": 3.8,
+      "tier": "yellow"
+    }
+  ],
+  "diagnosis": {
+    "health_score": 47,
+    "subscores": {
+      "storage": {
+        "score": 10,
+        "max": 25
+      },
+      "memory": {
+        "score": 10,
+        "max": 25
+      },
+      "gpu_display": {
+        "score": 6,
+        "max": 20
+      },
+      "battery": {
+        "score": 11,
+        "max": 15
+      },
+      "system": {
+        "score": 10,
+        "max": 15
+      }
+    },
+    "hardware_pros": [
+      "Strong multi-core CPU: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics (8C/16T) — ample headroom for parallel AI agents and builds.",
+      "Efficient integrated GPU: AMD Radeon 780M Graphics handles browser hardware acceleration and video decode smoothly.",
+      "Healthy battery cells: 78625 / 85000 mWh (92.5% health)."
+    ],
+    "hardware_cons": [
+      "Physical RAM ceiling: 16GB LPDDR5X-7500 (4ch, Soldered) cannot be upgraded; pair cloud LLM APIs with lightweight local execution instead of 7B+ local models.",
+      "No discrete GPU: shared system memory limits local deep-learning training or heavy local LLMs.",
+      "System drive in SSD drop-off zone: C: has only 31.0 GB (12.4%) free (<15% degrades NVMe SLC cache)."
+    ],
+    "green": [
+      {
+        "id": "green-1",
+        "title": "Clean Windows Temp Directory",
+        "category": "Storage Cleanup",
+        "size_gb": 4.8,
+        "score_gain": 2,
+        "path": "<USER_HOME>\\AppData\\Local\\Temp",
+        "summary": "Pure temporary/cache directory regenerated automatically with zero functional impact.",
+        "command": "Remove-Item \"<USER_HOME>\\AppData\\Local\\Temp\" -Recurse -Force"
+      },
+      {
+        "id": "green-2",
+        "title": "Clean AMD Driver Extraction (C:\\AMD)",
+        "category": "Storage Cleanup",
+        "size_gb": 2.4,
+        "score_gain": 2,
+        "path": "C:\\AMD",
+        "summary": "Pure temporary/cache directory regenerated automatically with zero functional impact.",
+        "command": "Remove-Item \"C:\\AMD\" -Recurse -Force"
+      },
+      {
+        "id": "green-3",
+        "title": "Clean pip / uv Local Cache",
+        "category": "Storage Cleanup",
+        "size_gb": 3.1,
+        "score_gain": 2,
+        "path": "<USER_HOME>\\AppData\\Local\\pip",
+        "summary": "Pure temporary/cache directory regenerated automatically with zero functional impact.",
+        "command": "Remove-Item \"<USER_HOME>\\AppData\\Local\\pip\" -Recurse -Force"
+      },
+      {
+        "id": "green-4",
+        "title": "Route PIP_CACHE_DIR, UV_CACHE_DIR, npm_config_cache, HF_HOME, OLLAMA_MODELS caches to D:",
+        "category": "Long-Term Automation",
+        "size_gb": 0,
+        "score_gain": 2,
+        "path": "D:\\cache\\",
+        "summary": "Prevents Python/Node/HuggingFace/Ollama caches from silently filling the system drive.",
+        "command": "[Environment]::SetEnvironmentVariable(\"PIP_CACHE_DIR\", \"D:\\cache\\pip_cache_dir\", \"User\"); [Environment]::SetEnvironmentVariable(\"UV_CACHE_DIR\", \"D:\\cache\\uv_cache_dir\", \"User\"); [Environment]::SetEnvironmentVariable(\"npm_config_cache\", \"D:\\cache\\npm_config_cache\", \"User\"); [Environment]::SetEnvironmentVariable(\"HF_HOME\", \"D:\\cache\\hf_home\", \"User\"); [Environment]::SetEnvironmentVariable(\"OLLAMA_MODELS\", \"D:\\cache\\ollama_models\", \"User\")"
+      },
+      {
+        "id": "green-5",
+        "title": "Enable Windows 11 Auto Color Management (ACM)",
+        "category": "GPU & Display",
+        "size_gb": 0,
+        "score_gain": 3,
+        "path": "Settings → System → Display → Color profile",
+        "summary": "Your panel supports system-wide 10-bit color management for accurate gradients and color fidelity.",
+        "command": "Start-Process ms-settings:display"
+      }
+    ],
+    "yellow": [
+      {
+        "id": "yellow-gpu-driver",
+        "title": "Update aged GPU driver (31.0.21912.14 / 2024-02-18)",
+        "category": "GPU & Display",
+        "size_gb": 0,
+        "score_gain": 8,
+        "path": "Device Manager → Display Adapters → AMD Radeon 780M Graphics",
+        "summary": "Current driver dates from 2024-02-18 (>18 months old), risking Chromium/Electron acceleration leaks.",
+        "pros": "Fixes hardware-acceleration memory leaks, improves AV1/Vulkan decode, and unlocks modern ACM/Vari-Bright controls.",
+        "cons": "Full driver suite adds 150–250 MB background telemetry (mitigate via Minimal Install); rare OEM sleep quirks.",
+        "rollback": "Device Manager → Display Adapters → Properties → Driver → Roll Back Driver.",
+        "command": "devmgmt.msc"
+      },
+      {
+        "id": "yellow-hvci",
+        "title": "Disable Core Isolation Memory Integrity (HVCI)",
+        "category": "System & Performance",
+        "size_gb": 0,
+        "score_gain": 5,
+        "path": "Windows Security → Device Security → Core Isolation",
+        "summary": "HVCI virtualizes kernel code checks, adding 5%–10% CPU/memory overhead under heavy concurrency.",
+        "pros": "Reclaims ~5%–10% CPU responsiveness and memory bandwidth on 16GB/high-concurrency developer machines.",
+        "cons": "Lowers kernel-level isolation against unsigned/malicious drivers; Windows Security shows a dismissible warning.",
+        "rollback": "Re-enable Memory Integrity in Windows Security → Core Isolation and reboot.",
+        "command": "Start-Process windowsdefender://coreisolation"
+      },
+      {
+        "id": "yellow-flux",
+        "title": "Disable f.lux startup (resolves ICC LUT conflict)",
+        "category": "GPU & Display",
+        "size_gb": 0,
+        "score_gain": 3,
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\f.lux",
+        "summary": "f.lux overwrites the GPU Gamma LUT, conflicting with factory ICC profiles and Win11 ACM.",
+        "pros": "Restores factory color accuracy while avoiding double color-temperature transforms.",
+        "cons": "Disables automatic extreme warm tint at night (use built-in OS Night Light schedule if needed).",
+        "rollback": "Re-open f.lux and re-enable launch at login.",
+        "command": "Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"f.lux\""
+      },
+      {
+        "id": "yellow-battery-cap",
+        "title": "Enable 80% Battery Charge Limit",
+        "category": "Battery & Thermal",
+        "size_gb": 0,
+        "score_gain": 4,
+        "path": "OEM Power Manager / macOS AlDente",
+        "summary": "Battery is at 96% while plugged in; sustained 100% + heat accelerates lithium wear.",
+        "pros": "Significantly slows chemical cell degradation and battery swelling for desk-bound laptops.",
+        "cons": "Unplugged sessions start at 80% unless you switch back to 100% before travel.",
+        "rollback": "Toggle back to Full Charge mode anytime in OEM power settings.",
+        "command": "# Open OEM Power Manager (Lenovo Vantage / MyASUS / Mi PC Manager / AlDente) → Set 80% cap"
+      },
+      {
+        "id": "yellow-hog-5",
+        "title": "Audit & trim Chrome User Data (6.4 GB)",
+        "category": "Storage Cleanup",
+        "size_gb": 6.4,
+        "score_gain": 2,
+        "path": "<USER_HOME>\\AppData\\Local\\Google\\Chrome",
+        "summary": "Large application profile/cache directory; inspect before removing offline data.",
+        "pros": "Reclaims up to 6.4 GB on your system volume.",
+        "cons": "Deleting the root profile clears local logins/offline media; clear only Cache subfolders or use in-app settings.",
+        "rollback": "Move to Recycle Bin / Trash instead of permanent delete.",
+        "command": "explorer \"<USER_HOME>\\AppData\\Local\\Google\\Chrome\""
+      },
+      {
+        "id": "yellow-hog-6",
+        "title": "Audit & trim Spotify Offline Cache (3.8 GB)",
+        "category": "Storage Cleanup",
+        "size_gb": 3.8,
+        "score_gain": 2,
+        "path": "<USER_HOME>\\AppData\\Local\\Spotify",
+        "summary": "Large application profile/cache directory; inspect before removing offline data.",
+        "pros": "Reclaims up to 3.8 GB on your system volume.",
+        "cons": "Deleting the root profile clears local logins/offline media; clear only Cache subfolders or use in-app settings.",
+        "rollback": "Move to Recycle Bin / Trash instead of permanent delete.",
+        "command": "explorer \"<USER_HOME>\\AppData\\Local\\Spotify\""
+      }
+    ],
+    "red": [
+      {
+        "title": "OS & Security Core (Windows / Program Files / /System / pagefile.sys)",
+        "reason": "Critical operating system binaries and virtual memory structures; never auto-modify."
+      },
+      {
+        "title": "Chat & Mail Databases (WeChat Files / xwechat_files / Group Containers)",
+        "reason": "Encrypted local messaging databases; clear caches only via each app's built-in storage manager."
+      },
+      {
+        "title": "Knowledge Vaults, Repos & Keys (Obsidian / .git / .ssh / Keychains)",
+        "reason": "Irreplaceable user assets and cryptographic credentials; moving paths breaks IDE/Git/SSH links."
+      },
+      {
+        "title": "AI Agent & CLI Tooling (.claude / .gemini / .codex / .lark-cli / global PATH)",
+        "reason": "Active CLI binaries and auth tokens; never delete when uninstalling unrelated desktop apps."
+      }
+    ]
+  }
+}
